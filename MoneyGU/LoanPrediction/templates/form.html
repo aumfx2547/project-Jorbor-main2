@@ -1,0 +1,209 @@
+{% extends "nav.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+        .form-shadow { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05); }
+        .input-focus { transition: all 0.2s; }
+        .input-focus:focus { border-color: #06b6d4; box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.1); outline: none; }
+    </style>
+    <title>สมัครสินเชื่อออนไลน์ - HengHeng+</title>
+</head>
+<body class="min-h-screen py-12 px-4">
+
+    <div class="max-w-5xl mx-auto p-8">
+        <div class="mb-10 max-w-2xl mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex flex-col items-center flex-1">
+                    <div class="w-10 h-10 rounded-full bg-cyan-600 text-white flex items-center justify-center font-bold shadow-lg shadow-cyan-200">1</div>
+                    <span class="text-sm mt-2 font-semibold text-cyan-700">ข้อมูลใบสมัคร</span>
+                </div>
+                <div class="h-1 flex-1 bg-slate-200 mb-6"></div>
+                <div class="flex flex-col items-center flex-1">
+                    <div class="w-10 h-10 rounded-full bg-white border-2 border-slate-200 text-slate-400 flex items-center justify-center font-bold">2</div>
+                    <span class="text-sm mt-2 font-medium text-slate-400">อัปโหลดเอกสาร</span>
+                </div>
+                <div class="h-1 flex-1 bg-slate-200 mb-6"></div>
+                <div class="flex flex-col items-center flex-1">
+                    <div class="w-10 h-10 rounded-full bg-white border-2 border-slate-200 text-slate-400 flex items-center justify-center font-bold">3</div>
+                    <span class="text-sm mt-2 font-medium text-slate-400">ตรวจสอบ</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-3xl overflow-hidden form-shadow border border-slate-100">
+            <div class="bg-cyan-600 p-8 text-white">
+                <h1 class="text-2xl font-bold">เริ่มการสมัครสินเชื่อ</h1>
+                <p class="opacity-80 font-light mt-1">กรุณากรอกข้อมูลตามจริง เพื่อสิทธิประโยชน์สูงสุดของท่าน</p>
+            </div>
+            <form action="/predict_loan/" method="POST" class="p-8 md:p-12">
+                {% csrf_token %}
+                
+                <div class="mb-10">
+                    <h2 class="text-lg font-bold text-slate-800 mb-6 flex items-center">
+                        <span class="w-1.5 h-6 bg-cyan-500 rounded-full mr-3"></span>
+                        ข้อมูลส่วนบุคคล (Profile Information)
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">ชื่อ - นามสกุล (Full Name)</label>
+                            <input type="text" name="FullName" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl input-focus" placeholder="ชื่อ-สกุล">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">เบอร์มือถือ (Phone Number)</label>
+                            <input type="text" name="PhoneNumber" maxlength="10" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl input-focus" placeholder="เบอร์มือถือ">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">เพศ (Gender)</label>
+                            <select name="Gender" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl input-focus">
+                                <option value="Male">ชาย (Male)</option>
+                                <option value="Female">หญิง (Female)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">สถานภาพ (Married)</label>
+                            <select name="Married" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl input-focus">
+                                <option value="No">โสด (Single)</option>
+                                <option value="Yes">สมรส (Married)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">จำนวนผู้อยู่ในอุปการะ</label>
+                            <select name="Dependents" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl input-focus">
+                                <option value="0">ไม่มี (0)</option>
+                                <option value="1">1 คน</option>
+                                <option value="2">2 คน</option>
+                                <option value="3+">3 คนขึ้นไป</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="mb-10 border-slate-100">
+
+                <div class="mb-10">
+                    <h2 class="text-lg font-bold text-slate-800 mb-6 flex items-center">
+                        <span class="w-1.5 h-6 bg-cyan-500 rounded-full mr-3"></span>
+                        การศึกษาและอาชีพ (Education & Career)
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">ระดับการศึกษา (Education)</label>
+                            <select name="Education" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl input-focus">
+                                <option value="Graduate">ปริญญาตรีขึ้นไป (Graduate)</option>
+                                <option value="Not Graduate">ต่ำกว่าปริญญาตรี (Not Graduate)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">รูปแบบการทำงาน</label>
+                            <select name="Self_Employed" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl input-focus">
+                                <option value="No">พนักงานประจำ (Full-time)</option>
+                                <option value="Yes">เจ้าของกิจการ/Freelance (Self Employed)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-200 mb-10">
+                    <h2 class="text-lg font-bold text-slate-800 mb-6">ข้อมูลรายได้และวงเงิน (Finance)</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">รายได้ต่อเดือน (ของผู้กู้หลัก)</label>
+                            <div class="relative">
+                                <input type="number" name="ApplicantIncome" required class="w-full p-3 bg-white border border-slate-200 rounded-xl input-focus" placeholder="เช่น 35000">
+                                <span class="absolute right-4 top-3 text-slate-400 text-sm">บาท</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">รายได้จากผู้กู้ร่วม (ถ้ามี)</label>
+                            <div class="relative">
+                                <input type="number" name="CoapplicantIncome" value="0" class="w-full p-3 bg-white border border-slate-200 rounded-xl input-focus">
+                                <span class="absolute right-4 top-3 text-slate-400 text-sm">บาท</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <label class="text-sm font-semibold text-slate-700">วงเงินที่ต้องการกู้</label>
+                                <span class="text-2xl font-bold text-cyan-600">$<span id="loanVal">0</span></span>
+                            </div>
+                            <input type="range" name="LoanAmount" min="0" max="10000" step="10" value="50" 
+                                   class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-cyan-600"
+                                   oninput="document.getElementById('loanVal').innerText = (this.value * 1).toLocaleString()">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>1 $</span>
+                                <span>10,000 $</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700">ระยะเวลาผ่อนชำระ</label>
+                            <select name="Loan_Amount_Term" class="w-full p-3 bg-white border border-slate-200 rounded-xl input-focus">
+                                <option value="360">360 วัน (1 ปี)</option>
+                                <option value="180">180 วัน (6 เดือน)</option>
+                                <option value="120">120 วัน (4 เดือน)</option>
+                                <option value="60">60 วัน (2 เดือน)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="space-y-3">
+                        <label class="text-sm font-semibold text-slate-700">ประวัติการชำระหนี้ในอดีต</label>
+                        <div class="flex gap-4">
+                            <label class="flex-1">
+                                <input type="radio" name="Credit_History" value="1.0" class="peer sr-only" checked>
+                                <div class="p-3 text-center border rounded-xl cursor-pointer peer-checked:bg-cyan-50 peer-checked:border-cyan-500 peer-checked:text-cyan-600 hover:bg-slate-50 transition">ดี / ปกติ</div>
+                            </label>
+                            <label class="flex-1">
+                                <input type="radio" name="Credit_History" value="0.0" class="peer sr-only">
+                                <div class="p-3 text-center border rounded-xl cursor-pointer peer-checked:bg-red-50 peer-checked:border-red-500 peer-checked:text-red-600 hover:bg-slate-50 transition">เคยล่าช้า</div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="text-sm font-semibold text-slate-700">พื้นที่ที่อยู่อาศัย (Property Area)</label>
+                        <select name="Property_Area" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl input-focus">
+                            <option value="Urban">ในเมือง (Urban)</option>
+                            <option value="Semiurban">กึ่งเมืองกึ่งชนบท (Semiurban)</option>
+                            <option value="Rural">ชนบท (Rural)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <button type="submit" class="group relative w-full md:w-96 h-16 bg-cyan-600 text-white rounded-2xl font-bold text-xl shadow-xl shadow-cyan-200 hover:bg-cyan-700 transition-all active:scale-95 flex items-center justify-center">
+                        ไปขั้นตอนการอัปโหลดเอกสาร
+                        <span class="ml-4 group-hover:translate-x-1 transition-transform">→</span>
+                    </button>
+                    <p class="mt-4 text-slate-400 text-[10px] text-center max-w-md uppercase tracking-wider">
+                        Secure 256-bit SSL encrypted connection
+                    </p>
+                </div>
+
+            </form>
+        </div>
+
+        <div class="text-center mt-12 text-slate-400 text-xs">
+            © 2026 Financial Services Co., Ltd. <br>
+            HengHeng+ เป็นเครื่องหมายการค้าที่จดทะเบียนถูกต้องตามกฎหมาย
+        </div>
+    </div>
+
+</body>
+</html>
+{% endblock %}

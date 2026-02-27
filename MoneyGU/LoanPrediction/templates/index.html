@@ -1,0 +1,72 @@
+{% extends "nav.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; }
+    </style>
+    <title>HengHeng+ สมัครง่าย อนุมัติไว</title>
+</head>
+<body class="bg-blue-50 min-h-screen flex items-center justify-center p-4">
+
+<section class="bg-hero relative overflow-hidden min-h-[500px] flex items-center">
+        <div class="absolute top-10 left-10 text-cyan-400 opacity-50 text-4xl font-bold">+</div>
+        <div class="absolute bottom-20 right-20 text-yellow-400 opacity-50 transform rotate-45 w-8 h-8 border-4 border-yellow-400"></div>
+        <div class="absolute top-1/2 right-10 text-pink-500 opacity-50 text-3xl">●</div>
+
+        <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center py-12">
+            
+            <div class="relative flex justify-center order-2 lg:order-1">
+                <div class="absolute inset-0 flex items-center justify-center -z-10">
+                    <span class="text-[15rem] md:text-[20rem] font-bold text-pink-100 leading-none">0%</span>
+                </div>
+                <img src="https://media.discordapp.net/attachments/1309574437368234004/1475873907948130496/WIN_20241001_16_22_55_Pro.jpg?ex=699f1230&is=699dc0b0&hm=a8db0f6ab3700d20fa753ec5e661bf6256adcc36e6b6fda0a1af45300c1efc42&=&format=webp" alt="Hero Model" class="max-w-full h-auto drop-shadow-2xl">
+            </div>
+
+            <div class="order-1 lg:order-2 space-y-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-800 leading-tight">
+                    สมัครบัตรกดเงินสด <br>
+                    <span class="text-blue-600">ออนไลน์ง่ายๆ</span>
+                </h2>
+                <p class="text-xl text-slate-600">พร้อมรับมือทุกสถานการณ์</p>
+                <div class="text-4xl md:text-5xl font-bold">
+                    อนุมัติรับ <span class="text-pink-600">0%</span> นาน <span class="text-pink-600">30 วัน*</span>
+                </div>
+                
+                <div class="flex flex-wrap gap-3 py-4">
+                    <span class="bg-white px-4 py-2 rounded-full border border-slate-200 text-sm shadow-sm text-slate-600">อายุ 20 - 55 ปี</span>
+                    <span class="bg-white px-4 py-2 rounded-full border border-slate-200 text-sm shadow-sm text-slate-600">เป็นพนักงานรายได้ประจำ</span>
+                    <span class="bg-white px-4 py-2 rounded-full border border-slate-200 text-sm shadow-sm text-slate-600">อายุงาน 1 เดือนขึ้นไป</span>
+                </div>
+
+                <div  class="pt-4">
+                    <a href = "/form/">
+                        <button class="bg-gradient-to-r from-pink-500 to-pink-600 text-white text-2xl font-bold px-12 py-4 rounded-full shadow-lg shadow-pink-200 hover:scale-105 transition-transform active:scale-95 border-4 border-white">
+                            กรอกข้อมูลเพื่อสมัครเลย
+                        </button>
+                    </a>
+                </div>
+
+                <p class="text-xs text-slate-400 mt-6">
+                    *เงื่อนไขเป็นไปตามที่บริษัทกำหนด | กู้เท่าที่จำเป็นและชำระคืนไหว
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white text-center">
+        <h3 class="text-blue-600 font-semibold mb-4">สมัครบัตรกดเงินสด สมัครง่ายเพียง 10 นาที</h3>
+        <p class="text-slate-500 max-w-2xl mx-auto px-4">
+            บริการทางการเงินที่ช่วยให้คุณใช้ชีวิตได้ง่ายขึ้น ไม่ต้องรอเหตุการณ์ฉุกเฉิน 
+            หรือค่าใช้จ่ายที่มาแบบไม่คาดคิด ก็สามารถสั่งเงินโอนเข้าบัญชีได้ตลอด 24 ชั่วโมง
+        </p>
+    </section>
+
+</body>
+</html>
+{% endblock %}
