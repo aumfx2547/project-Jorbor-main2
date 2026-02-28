@@ -30,7 +30,7 @@ def predict_loan(request):
             'Credit_History': float(request.POST.get('Credit_History', 1.0)),
             'Property_Area': request.POST.get('Property_Area'),
         }
-
+          
         # 2. สร้าง DataFrame
         df_input = pd.DataFrame([data])
 
@@ -56,7 +56,12 @@ def predict_loan(request):
         else:
             message = "เสียใจด้วย สินเชื่อของคุณมีโอกาสไม่ผ่านการอนุมัติ"
 
+        FullName = request.POST.get('FullName')
+        PhoneNumber = request.POST.get('PhoneNumber')
+
         LoanApplication.objects.create(
+            fullname=FullName,
+            phone_number=PhoneNumber,
             gender=data['Gender'],
             married=data['Married'],
             dependents=data['Dependents'],
@@ -77,9 +82,10 @@ def predict_loan(request):
     # ถ้าเป็น GET Request (เข้าหน้าเว็บปกติ) ให้แสดงหน้าฟอร์ม
     return render(request, 'form.html')
 
-# Create your views here.
+
 def index(request):
     return render(request, "index.html")
+
 
 def form(request):
     return render(request, "form.html")
@@ -87,7 +93,17 @@ def form(request):
 def doc(request):
     return render(request, "doc.html")
 
+
 def verify(request):
-    return render(request, "verify.html")
+    application = LoanApplication.objects.last()
+    
+    context = {
+        'loan_amount': application.loan_amount,
+        'income': application.applicant_income,
+        'fullname': application.fullname,
+        'predicted_status': application.predicted_status,
+    }
+
+    return render(request, 'verify.html', context)
 
 ## save ลง database

@@ -4,6 +4,8 @@ from django.db import models
 
 class LoanApplication(models.Model):
     # 1. ฟิลด์ข้อมูลที่รับมาจากผู้ใช้ (ตาม Features ที่ใช้เทรน ML)
+    fullname = models.CharField(max_length=100, null=True, blank=True)
+    phone_number = models.CharField(max_length=20, null=True, blank=True)
     gender = models.CharField(max_length=10, null=True, blank=True)
     married = models.CharField(max_length=5, null=True, blank=True)
     dependents = models.CharField(max_length=10, null=True, blank=True)

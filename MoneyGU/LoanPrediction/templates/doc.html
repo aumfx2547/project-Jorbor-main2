@@ -28,6 +28,7 @@
                 </div>
             </div>
         </div>
+
         <!-- CARD -->
         <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
 
@@ -37,20 +38,9 @@
                 <p class="opacity-80 mt-1">กรุณาถ่ายภาพเอกสารให้ชัดเจน เพื่อความรวดเร็วในการพิจารณา</p>
             </div>
 
-            <!-- FORM -->
-            <form method="POST" enctype="multipart/form-data">
-                {% csrf_token %}
-
+            <!-- FORM (ไม่ submit จริง) -->
+            <form onsubmit="return false;">
                 <div class="p-10 space-y-10">
-
-                    <!-- 🔴 ERROR BOX  -->
-                    {% if messages %}
-                        {% for message in messages %}
-                            <div class="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700">
-                                {{ message }}
-                            </div>
-                        {% endfor %}
-                    {% endif %}
 
                     <!-- GRID -->
                     <div class="grid md:grid-cols-2 gap-8">
@@ -62,10 +52,14 @@
                             </label>
                             
                             <label class="block border-2 border-dashed border-slate-300 rounded-2xl p-10 text-center cursor-pointer hover:border-cyan-500 hover:bg-cyan-50 transition">
-                                <input type="file" id="id_card_file" name="id_card_file"
-                                       class="hidden" accept=".jpg,.jpeg,.png,.pdf">
+                                <input type="file" id="id_card_file"
+                                       class="hidden" accept="image/*">
+
                                 <p class="font-medium text-slate-700">คลิกเพื่ออัปโหลด/ถ่ายภาพ</p>
-                                <p class="text-xs text-slate-400 mt-1">JPG, PNG หรือ PDF (สูงสุด 5MB)</p>
+                                <p class="text-xs text-slate-400 mt-1">รองรับไฟล์รูปภาพ</p>
+
+                                <img id="id_card_preview"
+                                     class="hidden mx-auto mt-4 rounded-xl shadow-md max-h-48">
                             </label>
                         </div>
 
@@ -76,71 +70,54 @@
                             </label>
 
                             <label class="block border-2 border-dashed border-slate-300 rounded-2xl p-10 text-center cursor-pointer hover:border-cyan-500 hover:bg-cyan-50 transition">
-                                <input type="file" id="slip_file" name="slip_file"
-                                       class="hidden" accept=".jpg,.jpeg,.png,.pdf">
+                                <input type="file" id="slip_file"
+                                       class="hidden" accept="image/*">
+
                                 <p class="font-medium text-slate-700">คลิกเพื่ออัปโหลดไฟล์</p>
                                 <p class="text-xs text-slate-400 mt-1">ต้องการเอกสารที่ระบุรายได้ชัดเจน</p>
+
+                                <img id="slip_preview"
+                                     class="hidden mx-auto mt-4 rounded-xl shadow-md max-h-48">
                             </label>
                         </div>
 
                     </div>
-
-                    <!-- STATEMENT -->
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-3">
-                            3️⃣ รายการเดินบัญชี 6 เดือน (Statement)
-                        </label>
-
-                        <div class="flex flex-col md:flex-row items-center justify-between border border-slate-300 rounded-2xl p-6 bg-slate-50">
-                            <div>
-                                <p class="font-medium text-slate-700">
-                                    อัปโหลดไฟล์จากแอปธนาคาร (e-Statement)
-                                </p>
-                                <p class="text-xs text-slate-400 mt-1">
-                                    รองรับเฉพาะไฟล์ PDF
-                                </p>
-                            </div>
-
-                            <label class="mt-4 md:mt-0 bg-white border border-cyan-400 text-cyan-600 px-6 py-3 rounded-xl font-semibold cursor-pointer hover:bg-cyan-50 transition">
-                                เลือกไฟล์ PDF
-                                <input type="file" id="statement_file" name="statement_file"
-                                       class="hidden" accept=".pdf">
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- TIP BOX -->
                     <div class="bg-cyan-50 border border-cyan-100 rounded-2xl p-6">
                         <h4 class="font-bold text-cyan-800 mb-2">💡 เคล็ดลับการอัปโหลด</h4>
                         <ul class="text-sm text-cyan-700 space-y-1 list-disc ml-5">
                             <li>วางเอกสารบนพื้นเรียบและมีแสงสว่างเพียงพอ</li>
                             <li>ตรวจสอบว่าข้อมูลบนเอกสารอ่านได้ชัดเจน</li>
-                            <li>ไฟล์ PDF ต้องไม่ติดรหัสผ่าน (Password)</li>
                         </ul>
                     </div>
+                    <!-- ERROR BOX -->
+                    <div id="errorBox"
+                         class="hidden bg-red-50 border border-red-200 text-red-600 p-4 rounded-xl text-center font-medium">
+                        กรุณาอัปโหลดเอกสารให้ครบก่อนดำเนินการต่อ
+                    </div>
+
 
                     <!-- BUTTON -->
-                <div class="flex flex-col md:flex-row justify-center gap-6 pt-6 items-center">
+                    <div class="flex flex-col md:flex-row justify-center gap-6 pt-6 items-center">
 
-                    <a href="/form/"
-                    class="h-14 px-10 flex items-center justify-center
-                            border border-slate-300 rounded-2xl
-                            text-slate-500 font-semibold
-                            hover:bg-slate-100 transition">
-                        ย้อนกลับ
-                    </a>
+                        <a href="/form/"
+                           class="h-14 px-10 flex items-center justify-center
+                                  border border-slate-300 rounded-2xl
+                                  text-slate-500 font-semibold
+                                  hover:bg-slate-100 transition">
+                            ย้อนกลับ
+                        </a>
 
-                    <button type="submit"
-                        id="submitBtn"
-                        class="h-14 px-16 flex items-center justify-center
-                            bg-cyan-600 text-white
-                            rounded-2xl font-bold text-lg
-                            shadow-xl hover:bg-cyan-700
-                            transition active:scale-95">
+                        <button type="button"
+                                id="nextBtn"
+                                class="h-14 px-16 flex items-center justify-center
+                                       bg-cyan-600 text-white
+                                       rounded-2xl font-bold text-lg
+                                       shadow-xl hover:bg-cyan-700
+                                       transition active:scale-95">
                             อัปโหลดและถัดไป
-                    </button>
+                        </button>
 
-                </div>
+                    </div>
 
                 </div>
             </form>
@@ -153,5 +130,45 @@
 
     </div>
 </div>
+
+<script>
+
+// ===== Preview Function =====
+function previewImage(inputId, previewId) {
+    const input = document.getElementById(inputId);
+    const preview = document.getElementById(previewId);
+
+    input.addEventListener("change", function () {
+        const file = this.files[0];
+        if (file && file.type.startsWith("image/")) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                preview.classList.remove("hidden");
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+}
+
+previewImage("id_card_file", "id_card_preview");
+previewImage("slip_file", "slip_preview");
+
+// ===== Validate Before Next =====
+document.getElementById("nextBtn").addEventListener("click", function () {
+
+    const idCard = document.getElementById("id_card_file").files.length;
+    const slip = document.getElementById("slip_file").files.length;
+    const errorBox = document.getElementById("errorBox");
+
+    if (idCard === 0 || slip === 0) {
+        errorBox.classList.remove("hidden");
+        return;
+    }
+
+    window.location.href = "/verify/";
+});
+
+</script>
 
 {% endblock %}
